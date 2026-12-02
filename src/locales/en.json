@@ -4,24 +4,21 @@
     "home": "{name} home",
     "mainNav": "Main navigation",
     "language": "Language",
-    "heroArt": "Abstract orbital diagram",
     "interests": "Areas of interest",
     "repo": "{name} repository",
     "image": "{name} project graphic",
     "stars": "GitHub stars",
-    "darkTheme": "Dark theme"
+    "darkTheme": "Dark theme",
+    "seal": "Anamorphic single-line seal reading 枢 (Chenhao Zhang)"
   },
   "nav": {
     "github": "GitHub"
   },
-  "hero": {
-    "scroll": "SCROLL TO EXPLORE"
-  },
   "paper": {
-    "authors": "AUTHORS",
-    "context": "CONTEXT",
-    "date": "DATE",
-    "venue": "VENUE",
+    "authors": "Authors",
+    "context": "Context",
+    "date": "Date",
+    "venue": "Venue",
     "moreAuthors": "+{n} more",
     "fewerAuthors": "Show fewer"
   }

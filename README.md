@@ -55,9 +55,26 @@ Conventions:
 ## Code layout
 
 - `src/content/index.js`: loads `content/site.js`, resolves images, numbers sections and cards, and provides `useContent()`
-- `src/pages/HomePage.vue`: page shell, `<head>` tags, and cursor glow
+- `src/pages/HomePage.vue`: page shell, `<head>` tags, section dividers, and the concept canvas
 - `src/components/sections/`: one component per section type
-- `src/composables/`: scroll spy (`useActiveSection`) and GitHub star counts (`useRepoStars`)
+- `src/components/RichText.js`: `*em*`, `**inverse**`, `[label](https://…)` and line breaks in config text
+- `src/composables/`: theme singleton with the blog's circle reveal (`useTheme`), scroll spy (`useActiveSection`), and GitHub star counts (`useRepoStars`)
 - `src/locales/{en,zh-CN}.json`: interface strings only (labels, accessibility text)
-- `src/styles.css`: design tokens (light and dark), base styles, and shared section scaffolding
+- `src/styles.css`: design tokens shared with the ThoughtLite blog (light and dark), base styles, and section scaffolding
 - `public/`: favicon, touch icon, and `og.png` share image
+
+## Paper and seal (`src/concept/`)
+
+One native WebGL2 canvas (no three.js), mounted on the client by `ConceptStage.vue`:
+
+- **Hero paper**: the page's own paper rises as a Miura-ori fold (`miura.js`, one fold angle drives every vertex) and flattens before the first paragraph is read. Shading is pure alpha relative to the page (`light.js`), so flat paper is pixel-identical to the background; creases use origami-diagram lines.
+- **Section ridges**: `ConceptDivider.vue` draws a single folded crease with CSS from the same light model, so reading the body costs no canvas frames.
+- **Footer seal**: the double outline of `枢` (Noto Serif SC 700) lifted into space; it resolves at one viewpoint and equals the inline SVG (`SealMark.vue`), which is also the fallback.
+
+Rendering is on demand (0 fps when idle). `?no3d` disables the canvas. Without WebGL2 or with reduced motion the page keeps flat paper, dashed dividers, and the SVG seal.
+
+To change the seal glyph, set `contact.seal.glyph` and regenerate the outline (dependency-free, reads a local Noto Serif CJK font):
+
+```sh
+python3 scripts/build-seal.py --char 枢 --font /usr/share/fonts/noto-cjk/NotoSerifCJK-Bold.ttc
+```

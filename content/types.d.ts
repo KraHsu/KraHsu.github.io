@@ -10,8 +10,11 @@ export interface Localized<T = string> {
 export type Text = string | Localized;
 
 /**
- * Text with light markup, used for display titles:
- * `*word*` renders as the accent-coloured emphasis and `\n` as a line break.
+ * Text with light markup, used for display titles and rich paragraphs:
+ * - `*word*` renders as `<em>` (serif italic in English, wavy underline in Chinese)
+ * - `**word**` renders as `<mark class="inverse">` (monochrome inverse block; reserved for the single hero emphasis)
+ * - `[label](https://...)` renders as an external `<a class="link">` (HTTPS only)
+ * - `\n` renders as a line break
  */
 export type RichText = Text;
 
@@ -34,7 +37,7 @@ export interface Link {
 }
 
 export interface Footnote {
-  /** Small mono label on the left, e.g. "ARCHIVED / SIDE PROJECT". */
+  /** Small mono label on the left, e.g. "Archived". */
   label: Text;
   text: Text;
   href: string;
@@ -81,6 +84,13 @@ export interface Project {
   description: Text;
 }
 
+export interface Seal {
+  /** Single CJK glyph rendered by the footer anamorphic seal and its static SVG fallback. */
+  glyph: string;
+  /** Quiet mono credit paired beside the seal, e.g. "Chenhao Zhang". */
+  credit?: Text;
+}
+
 interface SectionBase {
   /** Anchor id; also used by the navigation. */
   id: string;
@@ -95,13 +105,13 @@ interface SectionBase {
 
 export interface AboutSection extends SectionBase {
   type: "about";
-  paragraphs: Text[];
+  paragraphs: RichText[];
   interests?: Text[];
 }
 
 export interface PapersSection extends SectionBase {
   type: "papers";
-  /** Label next to each card's running number, e.g. "PAPER + CODE" → "01 / PAPER + CODE". */
+  /** Label next to each card's running number, e.g. "Paper" → "01 · Paper". */
   itemLabel: Text;
   items: Paper[];
   /** Link rows under the cards, e.g. archived work or "more on GitHub". */
@@ -135,13 +145,9 @@ export interface SiteConfig {
     eyebrow: Text;
     title: RichText;
     lede: Text;
+    /** Single-line static mono index beneath the hero lede. */
     tags: Text[];
-    /** Label inside the orbit's core; `\n` breaks the line. */
-    core: Text;
-    artLabels: { top: Text; bottom: Text };
-    coordinates: [string, string];
   };
-  marquee: Localized<string[]>;
   /** Rendered in order; numbering, navigation, and card numbers follow this order. */
   sections: Section[];
   contact: {
@@ -151,5 +157,7 @@ export interface SiteConfig {
     email: string;
     links: Link[];
     signature: Text;
+    /** Footer anamorphic seal configuration. */
+    seal?: Seal;
   };
 }

@@ -1,6 +1,7 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import site from "../../content/site.js";
+import sealPaths from "../concept/seal-paths.json";
 import { LOCALES } from "../i18n";
 
 const SECTION_TYPES = ["about", "papers", "projects", "quote"];
@@ -24,16 +25,22 @@ function resolveImageUrl(name, where) {
 function resolveImage(value, where) {
   if (!value) return null;
   const image = typeof value === "string" ? { src: value } : value;
-  return { ...image, src: resolveImageUrl(image.src, where), dark: image.dark && resolveImageUrl(image.dark, where) };
+  return {
+    ...image,
+    // Vector brand art is decorative and stays grey; raster screenshots and paper figures are evidence and keep their colours.
+    decorative: image.decorative ?? /\.svg$/i.test(image.src),
+    src: resolveImageUrl(image.src, where),
+    dark: image.dark && resolveImageUrl(image.dark, where),
+  };
 }
 
 function normalize(config) {
-  const ids = new Set();
+  const ids = new Set(["top", "contact"]);
   let itemCount = 0;
 
   const sections = config.sections.map((section, index) => {
     if (!SECTION_TYPES.includes(section.type)) throw new Error(`[content] sections[${index}]: unknown type "${section.type}"`);
-    if (ids.has(section.id)) throw new Error(`[content] sections[${index}]: duplicate id "${section.id}"`);
+    if (ids.has(section.id)) throw new Error(`[content] sections[${index}]: duplicate or reserved id "${section.id}"`);
     ids.add(section.id);
 
     // Cards are numbered across sections, so the running count reads 01, 02, 03… down the page.
@@ -45,6 +52,12 @@ function normalize(config) {
     }));
     return { ...section, number: pad(index + 1), items };
   });
+
+  // The seal outline is precompiled (scripts/build-seal.py); a different glyph needs a rebuild of the paths.
+  const glyph = config.contact?.seal?.glyph;
+  if (glyph && glyph !== sealPaths.glyph) {
+    throw new Error(`[content] contact.seal.glyph is "${glyph}" but src/concept/seal-paths.json holds "${sealPaths.glyph}". Run: python3 scripts/build-seal.py --char ${glyph}`);
+  }
 
   return { ...config, sections, contactNumber: pad(sections.length + 1) };
 }

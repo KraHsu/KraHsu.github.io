@@ -1,38 +1,59 @@
 /*
- * Colours are written once as light-dark(light, dark). `color-scheme` picks the side:
- * it follows the system by default, and the theme toggle pins it via data-theme on <html>.
+ * Design tokens follow the user's personal ThoughtLite blog branch (origin/dev/hsu_blog,
+ * Catppuccin Latte / Mocha preset: src/themes/catppuccin/{latte,mocha}.ts).
+ * Two blocks instead of light-dark() so WebGL can read plain hex values (src/concept/tokens.js).
  */
-:root {
-  color-scheme: light dark;
-  --ink: light-dark(#4c4f69, #cdd6f4);
-  --muted: light-dark(#62657b, #a6adc8);
-  --faint: light-dark(#62657b, #a6adc8);
-  --bg: light-dark(#eff1f5, #1e1e2e);
-  --panel: light-dark(#f7f8fa, #242436);
-  --surface: light-dark(rgba(247, 248, 250, .94), rgba(36, 36, 54, .94));
-  --header-bg: light-dark(rgba(239, 241, 245, .9), rgba(30, 30, 46, .9));
-  --media-bg: light-dark(#e6e9ef, #181825);
-  --note-bg: light-dark(#e6e9ef, #242436);
-  --footer-bg: light-dark(#e6e9ef, #181825);
-  --line: light-dark(#ccd0da, #36364a);
-  --line-strong: light-dark(#bcc0cc, #45475a);
-  --grid-line: light-dark(rgba(76, 79, 105, .035), rgba(205, 214, 244, .05));
-  --shadow: light-dark(rgba(76, 79, 105, .06), rgba(17, 17, 27, .35));
-  --accent: light-dark(#317326, #a6e3a1);
-  --accent-soft: light-dark(rgba(64, 160, 43, .22), rgba(166, 227, 161, .3));
-  --on-accent: light-dark(#ffffff, #1e1e2e);
-  --glow-opacity: .055;
-  --header-offset: 110px;
-  --cjk-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
-  --cjk-serif: "Noto Serif SC", "Songti SC", "STSong";
-  --serif: "Instrument Serif", Iowan Old Style, Georgia, var(--cjk-serif), serif;
-  --sans: "Space Grotesk", "Helvetica Neue", Arial, var(--cjk-sans), sans-serif;
-  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, var(--cjk-sans), monospace;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --primary-color: #4c4f69;
+  --secondary-color: #6c6f85;
+  --weak-color: #9ca0b0;
+  --background-color: #eff1f5;
+  --block-color: #e6e9ef;
+  --shadow-color: #ccd0da;
+  --selection-color: #acb0be80;
+  --accent-color: #40a02b;
+  --link-color: #209fb5;
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary-color: #cdd6f4;
+  --secondary-color: #a6adc8;
+  --weak-color: #6c7086;
+  --background-color: #1e1e2e;
+  --block-color: #181825;
+  --shadow-color: #313244;
+  --selection-color: #585b7080;
+  --accent-color: #a6e3a1;
+  --link-color: #74c7ec;
+}
+/* No-JS fallback: the inline script in index.html normally pins data-theme before first paint. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --primary-color: #cdd6f4;
+    --secondary-color: #a6adc8;
+    --weak-color: #6c7086;
+    --background-color: #1e1e2e;
+    --block-color: #181825;
+    --shadow-color: #313244;
+    --selection-color: #585b7080;
+    --accent-color: #a6e3a1;
+    --link-color: #74c7ec;
+  }
+}
 
-/* Artwork with a dark variant ships both images; only the one matching the theme is displayed (and fetched). */
+:root {
+  --font-serif: "Noto Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, Georgia, serif;
+  --font-mono: "Maple Mono NF CN", Consolas, Monaco, "Cascadia Code", monospace;
+  --column: 1000px;
+  --gutter: .75rem;
+  --header-offset: 6rem;
+  --ease: 150ms ease-in-out;
+}
+
+/* Artwork with a dark variant ships both images; only the one matching the theme is displayed (and, being lazy, fetched). */
 html img.theme-dark-img { display: none; }
 html[data-theme="dark"] img.theme-dark-img { display: block; }
 html[data-theme="dark"] img.theme-light-img { display: none; }
@@ -41,87 +62,104 @@ html[data-theme="dark"] img.theme-light-img { display: none; }
   html:not([data-theme]) img.theme-light-img { display: none; }
 }
 
-/* Base */
+/* Base. The page colour lives on <html> only: body, #app, main and sections stay transparent so the
+   fixed concept canvas (z-index: -1, appended to body) shows through everywhere. */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--bg); font-family: var(--sans); line-height: 1.55; overflow-x: hidden; }
-body::before {
-  position: fixed; inset: 0; z-index: -2; pointer-events: none; content: ""; opacity: .11;
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 64%);
+html {
+  color: var(--primary-color);
+  background-color: var(--background-color);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
-body::after { position: fixed; inset: 0; z-index: -1; pointer-events: none; content: ""; background: radial-gradient(circle at 78% 12%, var(--accent-soft), transparent 24%); opacity: .16; }
-a { color: inherit; text-decoration: none; }
-h1, h2, h3, p { margin-top: 0; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+body {
+  margin: 0;
+  font-family: var(--font-serif), var(--font-mono);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-x: clip;
+}
+::selection { background-color: var(--selection-color); }
+::-webkit-scrollbar { width: 5px; height: 5px; background-color: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 5px; background-color: var(--primary-color); }
+@supports not selector(::-webkit-scrollbar) {
+  :root { scrollbar-width: thin; scrollbar-color: var(--primary-color) transparent; }
+}
+
+h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-weight: bold; line-height: 1.3; }
+a { color: inherit; text-decoration: none; -webkit-user-drag: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: .125rem solid var(--shadow-color); outline-offset: .25rem; }
 main > section[id], main > footer[id] { scroll-margin-top: var(--header-offset); }
 
-.skip-link { position: absolute; left: -9999px; top: 10px; z-index: 20; padding: 10px 14px; color: var(--on-accent); background: var(--accent); }
-.skip-link:focus { left: 16px; }
+/* UI chrome is not selectable (as on the blog); content stays selectable. */
+.site-header, .section-index, .concept-anchor, .concept-divider { user-select: none; }
+
+.skip-link { position: absolute; left: -9999px; top: .75rem; z-index: 20; padding: .25rem .625rem; color: var(--background-color); background: var(--primary-color); }
+.skip-link:focus { left: 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Shared section scaffolding */
-.mono-label { font: 400 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.section { width: min(1150px, 88vw); margin: 0 auto; }
-.section-grid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8vw; }
-.section-index { display: flex; gap: 22px; color: var(--accent); }
-.section-index span { color: var(--faint); }
-.section-kicker { margin-bottom: 24px; color: var(--faint); }
-.section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
-.section-aside { max-width: 260px; margin-bottom: 64px; color: var(--faint); font: 400 15px/1.65 var(--mono); }
-.display-title { margin-bottom: 70px; font: 400 clamp(40px, 6vw, 78px)/1.05 var(--sans); letter-spacing: -.08em; }
-.section-head .display-title { margin-bottom: 60px; }
-.display-title em, h1 em { color: var(--accent); font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.04em; }
-.live-dot { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-
-/* Header toolbar segment (language, theme, GitHub). Kept at single-class specificity so components can refine it. */
-.toolbar-chip {
-  display: inline-flex;
-  height: 26px;
-  padding: 0 10px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border: 0;
-  border-radius: 999px;
-  color: var(--faint);
-  background: transparent;
-  font: 400 11px var(--mono);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color .2s ease, background .2s ease;
+/* Shared section scaffolding: one 1000px column. */
+.section { width: min(100%, var(--column)); margin-inline: auto; padding-inline: var(--gutter); }
+.mono-label { font: .75rem/1.6 var(--font-mono); color: var(--secondary-color); }
+.section-index { display: block; margin: 0; }
+.section-head { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 2.5rem; }
+.section-kicker { margin: 0; }
+.display-title {
+  align-self: flex-start;
+  font-size: 1.75rem;
+  line-height: 1.35;
+  padding-bottom: .25rem;
+  border-bottom: 2px solid var(--primary-color);
 }
-.toolbar-chip:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
-.toolbar-chip.is-active { color: var(--on-accent); background: var(--accent); }
+.section-aside { max-width: 38rem; color: var(--secondary-color); }
 
-/* Framed project artwork, shared by research and engineering cards */
-.project-media { position: relative; display: block; margin: 20px 0 28px; overflow: hidden; background: var(--media-bg); border: 1px solid var(--line); }
-.project-media img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+/* Emphasis: italic in Latin, wavy underline in CJK (no true italic); one inverse block per page. */
+em { font-style: italic; }
+:lang(zh-CN) em { font-style: normal; text-decoration: underline wavy; text-decoration-thickness: from-font; text-underline-offset: .2em; }
+mark.inverse { padding: 0 .12em; color: var(--background-color); background: var(--primary-color); }
 
-/* Scroll reveal; only hide when JS is running so prerendered content stays visible */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .75s ease, transform .75s ease; }
-.js .reveal.is-visible { opacity: 1; transform: none; }
-.js .reveal-delay { transition-delay: .16s; }
+/* Links: underline fades in from transparent; prose/meta links follow the blog's --link-color (markdown.css:33). */
+.link { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .05em; text-underline-offset: .15em; transition: text-decoration-color var(--ease); }
+.link:hover { text-decoration-color: currentColor; }
+.about-body .link, .paper-meta-value .link, .quote-link, .footer-links .link { color: var(--link-color); }
+/* Nerd Font suffix glyphs from the blog's markdown.css (Maple Mono NF CN carries them). */
+.ext::after { content: "\202F\F08E \202F"; font-family: var(--font-mono); white-space: pre; font-size: .85em; }
+.mail::after { content: "\202F\F10DD \202F"; font-family: var(--font-mono); white-space: pre; font-size: .85em; }
 
-/* CJK glyphs collide under the tight Latin tracking and have no true italic. */
-:lang(zh-CN) .display-title { line-height: 1.22; letter-spacing: -.02em; }
-:lang(zh-CN) .display-title em, :lang(zh-CN) h1 em { font-style: normal; letter-spacing: -.02em; }
+/* Framed artwork: no backgrounds or inner frames; decorative brand art stays grey. */
+.project-media { display: block; margin: 1rem 0; }
+.project-media img { display: block; width: 100%; height: auto; }
+.media-decorative img { filter: grayscale(1); }
 
-@media (max-width: 800px) {
-  :root { --header-offset: 132px; }
-  .section { width: 90vw; }
-  .section-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .display-title, .section-head .display-title { margin-bottom: 45px; font-size: clamp(42px, 12vw, 68px); }
-  .section-head { display: block; }
-  .section-aside { margin-bottom: 38px; }
+/* Scroll reveal: opacity only, short. Hidden only when JS runs so prerendered content stays visible. */
+.js .reveal { opacity: 0; transition: opacity 150ms linear; }
+.js .reveal.is-visible { opacity: 1; }
+
+/* Concept anchors (see src/concept). The canvas itself is created by src/concept/stage.js. */
+.concept-anchor { pointer-events: auto; }
+
+/* Section divider: a single shallow ridge between sections. Without WebGL it is a dashed hairline
+   (the blog's hr); with the concept ready it becomes a folded crease (see ConceptDivider.vue). */
+.concept-divider { width: min(100%, var(--column)); height: 40px; margin: 3.5rem auto; padding-inline: var(--gutter); }
+
+@media (max-width: 640px) {
+  :root { --header-offset: 7.5rem; }
+  body { font-size: 1rem; }
+  .concept-divider { margin: 2.5rem auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* View transitions: theme and language swaps cross-fade; the language indicator morphs between chips. */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: ease; }
-::view-transition-group(lang-indicator) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+/* View transitions: theme swaps reveal with the blog's expanding circle (useTheme.js);
+   language swaps keep a short cross-fade. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; animation-timing-function: ease; }
+html.is-theme-transition::view-transition-old(root),
+html.is-theme-transition::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.is-theme-transition::view-transition-old(root) { z-index: 10000; }
+html.is-theme-transition::view-transition-new(root) { z-index: 10001; }
+html.is-theme-transition[data-theme="dark"]::view-transition-old(root) { z-index: 10001; }
+html.is-theme-transition[data-theme="dark"]::view-transition-new(root) { z-index: 10000; }

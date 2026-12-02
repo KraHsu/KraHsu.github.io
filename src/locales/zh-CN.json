@@ -4,25 +4,22 @@
     "home": "{name} 首页",
     "mainNav": "主导航",
     "language": "语言",
-    "heroArt": "抽象轨道示意图",
     "interests": "关注领域",
     "repo": "{name} 代码仓库",
     "image": "{name} 项目图",
     "stars": "GitHub 星标",
-    "darkTheme": "深色模式"
+    "darkTheme": "深色模式",
+    "seal": "单线错视落款「枢」 · Chenhao Zhang"
   },
   "nav": {
     "github": "GitHub"
   },
-  "hero": {
-    "scroll": "向下浏览"
-  },
   "paper": {
     "authors": "作者",
-    "context": "背景",
+    "context": "出处",
     "date": "时间",
     "venue": "发表于",
-    "moreAuthors": "展开其余 {n} 位作者",
+    "moreAuthors": "其余 {n} 位作者",
     "fewerAuthors": "收起"
   }
 }

@@ -1,7 +1,7 @@
 // Everything shown on the homepage lives here.
 //
 // - Translatable fields take `{ en, zh }`; a plain string is used for every language.
-// - Titles accept `*emphasis*` (accent colour) and `\n` (line break).
+// - Titles and rich paragraphs accept `*emphasis*` (italic / wavy underline), `**highlight**` (inverse block), `[label](https://...)` (external link), and `\n` (line break).
 // - Images are file names in content/images/ (or absolute URLs).
 // - Sections render in order; section numbers, card numbers, and navigation follow automatically.
 //
@@ -16,63 +16,58 @@ export default {
 
   meta: {
     title: {
-      en: "Charles Hsu — Physical AI & beautiful interfaces",
-      zh: "Charles Hsu — 物理 AI 与优雅的界面",
+      en: "Charles Hsu — Physical AI, interfaces & open source",
+      zh: "Charles Hsu · Physical AI、界面与开源",
     },
     description: {
       en: "Charles Hsu — Physical AI researcher, interface maker, and open-source builder.",
-      zh: "Charles Hsu —— 研究物理 AI，设计界面，开发开源软件。",
+      zh: "Charles Hsu，研究 Physical AI，也做界面与开源工具。",
     },
   },
 
   hero: {
-    eyebrow: { en: "PHD RESEARCHER / PHYSICAL AI", zh: "博士研究生 / 物理 AI" },
-    title: { en: "I make things\nthat *move*.", zh: "让智能\n*行动起来。*" },
+    eyebrow: { en: "PhD Researcher · Physical AI", zh: "博士研究生 · Physical AI" },
+    title: {
+      en: "Think in **structure**,\nact in the *loop*",
+      zh: "以**结构**思考，\n在*闭环*中行动",
+    },
     lede: {
-      en: "I study intelligent systems in the physical world. I also make beautiful interfaces and open-source software because the tools we use should feel as considered as the ideas behind them.",
-      zh: "我研究物理世界中的智能系统，也设计界面、开发开源软件。我相信，工具本身和背后的想法一样，都值得用心打磨。",
+      en: "Generalization comes neither from brute-force scale nor hand-crafted rules, but from designing what passes between slow thought and fast control—which shortcuts to cut, and when to close the loop. I also build quiet interfaces and open-source tools with the same restraint.",
+      zh: "泛化既不靠参数多多益善，也不是对着规则吹毛求疵，而在于设计慢思考与快控制之间什么该通、什么该断、何时闭环。研究之外，我也以同样的克制打磨界面与开源工具。",
     },
     tags: [
-      { en: "Web · Robotics · WAM · VLA", zh: "Web · 机器人 · WAM · VLA" },
-      { en: "Former RoboMaster member", zh: "前 RoboMaster 队员" },
+      { en: "robotics", zh: "机器人" },
+      { en: "wam", zh: "WAM" },
+      { en: "vla", zh: "VLA" },
+      { en: "web", zh: "Web" },
+      { en: "open source", zh: "开源" },
+      { en: "former robomaster", zh: "前 RoboMaster 队员" },
     ],
-    core: { en: "PHYSICAL\nAI", zh: "物理\nAI" },
-    artLabels: {
-      top: { en: "01 — IN MOTION", zh: "01 — 运动中" },
-      bottom: { en: "research / systems / form", zh: "研究 / 系统 / 形态" },
-    },
-    coordinates: ["31.2304", "121.4737"],
-  },
-
-  marquee: {
-    en: ["WEB", "ROBOTICS", "WAM", "VLA", "OPEN SOURCE"],
-    zh: ["WEB", "机器人", "WAM", "VLA", "开源"],
   },
 
   sections: [
     {
-      id: "now",
+      id: "about",
       type: "about",
-      label: { en: "Now", zh: "此刻" },
-      kicker: { en: "A SMALL INTRODUCTION", zh: "简单介绍一下" },
+      label: { en: "About", zh: "自述" },
       title: {
-        en: "Curious about the gap between *thinking* and *touching*.",
-        zh: "从*思考*到*触碰*，中间还有多远？",
+        en: "Between *mind* and *hand*",
+        zh: "知行合一",
       },
       paragraphs: [
         {
-          en: "I am a PhD student researching Physical AI — systems that perceive, reason, and act in the real world. My work lives somewhere between robotics, learning, simulation, and the messy details of making an idea actually run.",
-          zh: "我是一名PhD，研究 Physical AI，也就是能在真实世界中感知、推理和行动的智能系统。我的研究涉及机器人、机器学习和仿真，也需要处理各种具体问题，让想法真正运行起来。",
+          en: "I am a PhD student at Beijing Institute of Technology, advised by [Prof. Yi Yang](https://pure.bit.edu.cn/zh/persons/yi-yang/), working on Physical AI—systems that perceive, reason, and act in the physical world. Since December 2026, I have also been interning at Awomo with [Prof. Tong Zhang](https://sites.google.com/view/tong-zhang) of UCAS. My work sits between robotics, learning, simulation, and the quiet engineering it takes to make an idea actually work.",
+          zh: "我在北京理工大学攻读博士学位，师从[杨毅教授](https://pure.bit.edu.cn/zh/persons/yi-yang/)，研究方向是 Physical AI——让智能系统在真实世界中感知、推理与行动。自 2026 年 12 月起，我也在 Awomo 实习，跟随中国科学院大学[张同教授](https://sites.google.com/view/tong-zhang)开展研究。日常工作横跨机器人、机器学习与物理仿真，当然还有那些能让想法变成现实的工程细节。",
         },
         {
-          en: "When I am away from the lab, I design interfaces, maintain open-source tools, and obsess over the little moments that make software feel calm, clear, and surprisingly nice to use.",
-          zh: "研究之余，我设计界面、维护开源工具。我喜欢琢磨使用中的细节，让软件清晰易懂，用起来轻松顺手，偶尔还能带来一点惊喜。",
+          en: "Outside the lab, I design interfaces and maintain open-source tools, drawn to the small decisions that make software feel calm, clear, and quietly rewarding to use.",
+          zh: "实验室之外，我设计界面、维护开源项目。我偏爱克制而清晰的软件，在意那些不起眼、却让使用过程变得顺手安心的细节。",
         },
       ],
       interests: [
-        { en: "01 / embodied intelligence", zh: "01 / 具身智能" },
-        { en: "02 / interface craft", zh: "02 / 界面设计" },
-        { en: "03 / open source", zh: "03 / 开源" },
+        { en: "#embodied-intelligence", zh: "#具身智能" },
+        { en: "#interface-craft", zh: "#界面手艺" },
+        { en: "#open-source", zh: "#开源" },
       ],
     },
 
@@ -80,13 +75,13 @@ export default {
       id: "research",
       type: "papers",
       label: { en: "Research", zh: "研究" },
-      kicker: { en: "SELECTED PAPERS", zh: "代表论文" },
-      title: { en: "Learning to act\n*in the physical world.*", zh: "学习如何\n*在真实世界中行动。*" },
+      kicker: { en: "Selected Papers", zh: "论文与代码" },
+      title: { en: "Learning to act\n*in the physical world*", zh: "在真实世界里，\n*学会行动*" },
       aside: {
-        en: "Physical AI: how models perceive, predict, and act. Papers, preprints, and the code behind them.",
-        zh: "研究模型如何在物理世界中感知、预测和行动。这里是我的相关论文和代码。",
+        en: "How models perceive, predict, and act in the real world—papers, preprints, and code.",
+        zh: "关于模型如何感知、预测并作用于物理世界——收录相关论文、预印本与开源实现。",
       },
-      itemLabel: { en: "PAPER", zh: "论文" },
+      itemLabel: { en: "Paper", zh: "论文" },
       items: [
         {
           title: "OpenWAM",
@@ -94,8 +89,8 @@ export default {
           repo: "OpenWAM-Official/OpenWAM",
           image: { src: "openwam-title.webp", width: 2172, height: 425 },
           description: {
-            en: "An open, modular research stack for World–Action Model pretraining, spanning infrastructure, controlled studies, and an open pretrained WAM.",
-            zh: "一套开放、模块化的世界–动作模型（WAM）预训练研究工具体系，涵盖基础设施、对照实验，以及一个开放的 WAM 预训练模型。",
+            en: "An open, modular research stack for World–Action Model pretraining—covering infrastructure, controlled studies, and open pretrained weights.",
+            zh: "开源、模块化的世界–动作模型（WAM）预训练框架，包含训练基础设施、对照实验与公开的预训练权重。",
           },
           authors: [
             { name: "Yuran Wang", marks: "*‡" },
@@ -130,7 +125,7 @@ export default {
           meta: [
             {
               label: "context",
-              link: { text: { en: "WUJI Tech internship", zh: "WUJI Tech internship" }, href: "https://wuji.tech/zh/" },
+              link: { text: { en: "WUJI Tech internship", zh: "WUJI Tech 实习" }, href: "https://wuji.tech/zh/" },
             },
             {
               label: "date",
@@ -146,13 +141,13 @@ export default {
       id: "engineering",
       type: "projects",
       label: { en: "Engineering", zh: "工程" },
-      kicker: { en: "TOOLS, SYSTEMS, EXPERIMENTS", zh: "工具、系统与实验" },
-      title: { en: "Different problems,\n*same curiosity.*", zh: "不同的问题，\n*同样的好奇心。*" },
+      kicker: { en: "Tools & Systems", zh: "工具与系统" },
+      title: { en: "Different problems,\n*same curiosity*", zh: "问题各异，\n*好奇如一*" },
       aside: {
-        en: "Tools I build around the research, and open-source projects I help shape.",
-        zh: "这里有我为研究开发的工具，也有我参与的开源项目。",
+        en: "Tools built alongside research, and open-source projects I help maintain.",
+        zh: "为研究顺手造的轮子，以及长期参与打磨的开源项目。",
       },
-      itemLabel: { en: "ENGINEERING", zh: "工程" },
+      itemLabel: { en: "Engineering", zh: "工程" },
       items: [
         {
           name: "GeneLab",
@@ -160,7 +155,7 @@ export default {
           image: { src: "genelab-promo.svg", width: 1200, height: 720 },
           description: {
             en: "An Isaac Lab–style API for RL and robotics research, powered by Genesis.",
-            zh: "基于 Genesis，为强化学习和机器人研究提供 Isaac Lab 风格的 API。",
+            zh: "基于 Genesis 的强化学习与机器人接口，沿用 Isaac Lab 风格。",
           },
         },
         {
@@ -168,8 +163,8 @@ export default {
           repo: "KraHsu/parley",
           image: { src: "parley-hero-light.svg", dark: "parley-hero-dark.svg", width: 1600, height: 520 },
           description: {
-            en: "An open-source language practice workspace for chat, explanations, vocabulary, and review.",
-            zh: "一个开源语言练习工具，集对话练习、语言讲解、词汇学习和复习于一体。",
+            en: "An open-source workspace for language practice—conversation, explanations, vocabulary, and review in one place.",
+            zh: "开源语言练习工作台，把对话、讲解、生词与复习放进同一处安静空间。",
           },
         },
         {
@@ -177,55 +172,58 @@ export default {
           repo: "tuyuritio/astro-theme-thought-lite",
           image: { src: "thoughtlite-preview-light.webp", dark: "thoughtlite-preview-dark.webp", width: 1400, height: 788 },
           description: {
-            en: "A modern Astro theme focused on content creation. I contribute to it, and my blog runs on it.",
-            zh: "一个专注于内容创作的现代 Astro 主题。我参与了这个项目的开发，自己的博客也用它搭建。",
+            en: "A quiet, content-first Astro blog theme I contribute to—and the foundation of my own blog and this site's typography.",
+            zh: "专注写作本身的现代 Astro 博客主题。我参与了它的维护，个人博客运行其上，本页的视觉气质也源于此。",
           },
         },
       ],
       footnotes: [
         {
-          label: { en: "ARCHIVED / SIDE PROJECT", zh: "已归档 / 业余项目" },
+          label: { en: "Archived", zh: "归档" },
           text: {
-            en: "an earlier Astro theme, archived now",
-            zh: "早期的 Astro 主题，现已归档",
+            en: "An earlier Astro blog theme, now archived",
+            zh: "早期写过的一款 Astro 博客主题，现已归档",
           },
           href: "https://github.com/KraHsu/HsuBlog",
         },
         {
-          label: { en: "MORE EXPERIMENTS", zh: "更多实验" },
-          text: { en: "Everything else lives on GitHub", zh: "其余项目都在 GitHub 上" },
+          label: { en: "More on GitHub", zh: "更多仓库" },
+          text: { en: "Everything else lives on GitHub", zh: "其余实验与代码都在 GitHub" },
           href: "https://github.com/KraHsu?tab=repositories",
         },
       ],
     },
 
     {
-      id: "notes",
+      id: "writing",
       type: "quote",
-      label: { en: "Notes", zh: "随笔" },
-      kicker: { en: "A LINE I KEEP COMING BACK TO", zh: "一句我时常回想的话" },
+      label: { en: "Writing", zh: "文字" },
       quote: {
         en: "“The best tools disappear just enough for the idea to come through.”",
-        zh: "“最好的工具，恰到好处地隐去自身，让想法得以显现。”",
+        zh: "「最好的工具，恰如其分地隐去自身，让想法自然显现。」",
       },
       caption: {
-        en: "I write about frontend systems, research tooling, and the places where engineering becomes a design problem.",
-        zh: "我在博客里记录前端系统和科研工具的开发，也聊聊工程实践中遇到的设计问题。",
+        en: "I write on my blog about frontend systems, research tooling, and the moments where engineering turns into a design question.",
+        zh: "博客里主要写前端系统、科研工具，以及工程走到深处变成设计问题的那些时刻。",
       },
-      link: { text: { en: "Read the blog", zh: "去博客看看" }, href: "https://blog.krahsu.top" },
+      link: { text: { en: "Read the blog", zh: "前往博客" }, href: "https://blog.krahsu.top" },
     },
   ],
 
   contact: {
-    kicker: { en: "KEEP IN TOUCH", zh: "保持联系" },
-    status: { en: "OPEN TABS", zh: "总有标签页开着" },
-    title: { en: "Say hello\n*when you feel like it.*", zh: "想聊聊？\n*随时来打个招呼。*" },
+    kicker: { en: "Contact", zh: "联系" },
+    status: { en: "Beijing · UTC+8", zh: "北京 · UTC+8" },
+    title: { en: "Say hello,\n*anytime*", zh: "有事或闲聊，\n*随时来信*" },
     email: "charles040318@gmail.com",
     links: [
       { text: "blog.krahsu.top", href: "https://blog.krahsu.top" },
       { text: "GitHub", href: "https://github.com/KraHsu" },
       { text: { en: "Bilibili", zh: "哔哩哔哩" }, href: "https://space.bilibili.com/86698256" },
     ],
-    signature: { en: "made between the lab and the browser", zh: "诞生于实验室与浏览器之间" },
+    signature: { en: "made between the lab and the browser", zh: "写于实验室与浏览器之间" },
+    seal: {
+      glyph: "枢",
+      credit: "Chenhao Zhang",
+    },
   },
 };

@@ -8,10 +8,9 @@ const { l } = useContent();
 
 <template>
   <div class="section-head">
-    <div>
-      <p v-if="section.kicker" class="section-kicker mono-label">{{ l(section.kicker) }}</p>
-      <RichText v-if="section.title" tag="h2" class="display-title" :text="l(section.title)" />
-    </div>
+    <span class="section-index mono-label">{{ section.number }} · {{ l(section.label).toLowerCase() }}</span>
+    <p v-if="section.kicker" class="section-kicker mono-label">{{ l(section.kicker) }}</p>
+    <RichText v-if="section.title" tag="h2" class="display-title" :text="l(section.title)" />
     <p v-if="section.aside" class="section-aside">{{ l(section.aside) }}</p>
   </div>
 </template>

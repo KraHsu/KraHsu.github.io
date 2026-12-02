@@ -6,36 +6,18 @@ const { l } = useContent();
 </script>
 
 <template>
-  <section :id="section.id" v-reveal class="quote-section reveal">
-    <div class="section section-grid quote-inner">
-      <div class="section-index mono-label">{{ section.number }} <span>{{ l(section.label) }}</span></div>
-      <div class="quote-body">
-        <p v-if="section.kicker" class="section-kicker mono-label">{{ l(section.kicker) }}</p>
-        <blockquote class="display-title">{{ l(section.quote) }}</blockquote>
-        <div class="quote-rule"></div>
-        <p v-if="section.caption" class="quote-caption">{{ l(section.caption) }}</p>
-        <a v-if="section.link" class="quote-link" :href="section.link.href" target="_blank" rel="noreferrer">{{ l(section.link.text) }} <span>↗</span></a>
-      </div>
-    </div>
+  <section :id="section.id" v-reveal class="section quote-section reveal" data-concept-exclude>
+    <span class="section-index mono-label">{{ section.number }} · {{ l(section.label).toLowerCase() }}</span>
+    <p v-if="section.kicker" class="section-kicker mono-label">{{ l(section.kicker) }}</p>
+    <blockquote>{{ l(section.quote) }}</blockquote>
+    <p v-if="section.caption" class="quote-caption">{{ l(section.caption) }}</p>
+    <a v-if="section.link" class="quote-link link ext" :href="section.link.href" target="_blank" rel="noreferrer">{{ l(section.link.text) }}</a>
   </section>
 </template>
 
 <style scoped>
-.quote-section { background: var(--note-bg); }
-.quote-inner { padding: 150px 0 165px; }
-.quote-inner .section-index span { color: var(--accent); }
-.quote-body { max-width: 780px; }
-.quote-body .section-kicker { color: var(--muted); }
-blockquote { max-width: 850px; margin: 0 0 50px; font-family: var(--serif); font-style: italic; letter-spacing: -.04em; }
-:lang(zh-CN) blockquote { font-style: normal; letter-spacing: -.02em; }
-.quote-rule { width: 100%; height: 1px; background: var(--line-strong); }
-.quote-caption { max-width: 500px; margin: 30px 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
-.quote-link { display: inline-flex; gap: 14px; margin-top: 30px; color: var(--ink); font: 500 13px var(--mono); text-transform: uppercase; transition: color .2s ease; }
-.quote-caption + .quote-link { margin-top: 0; }
-.quote-link:hover { color: var(--accent); }
-
-@media (max-width: 800px) {
-  .quote-inner { padding: 95px 0 110px; }
-  blockquote { margin-bottom: 45px; }
-}
+/* The blog's blockquote: a 4px rule in --shadow-color, upright in both languages. */
+blockquote { max-width: 40rem; margin: .75rem 0 1rem; padding-inline-start: 1rem; border-inline-start: 4px solid var(--shadow-color); font-size: 1.375rem; line-height: 1.6; }
+.quote-caption { max-width: 38rem; margin-bottom: .75rem; color: var(--secondary-color); }
+.quote-link { display: inline-block; }
 </style>

@@ -1,96 +1,130 @@
 <script setup>
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useContent } from "../content";
 import { useActiveSection } from "../composables/useActiveSection";
 import LanguageSwitcher from "./LanguageSwitcher.vue";
 import ThemeToggle from "./ThemeToggle.vue";
+import { Icon } from "./icons.js";
 
 const { t } = useI18n();
 const { site, l } = useContent();
-const links = site.sections.filter((section) => section.nav !== false);
-const active = useActiveSection(links.map((section) => section.id));
+
+// Icon-first navigation as on the blog (Navigator.svelte); icons follow the section type.
+const TYPE_ICONS = { about: "at-sign", papers: "flask-conical", projects: "wrench", quote: "feather" };
+const links = computed(() => [
+  ...site.sections.filter((section) => section.nav !== false).map((section) => ({ id: section.id, label: l(section.label), icon: TYPE_ICONS[section.type] })),
+  { id: "contact", label: l(site.contact.kicker), icon: "mail" },
+]);
+const active = useActiveSection([...site.sections.filter((section) => section.nav !== false).map((section) => section.id), "contact"]);
 </script>
 
 <template>
   <header class="site-header">
-    <a class="wordmark" href="#top" :aria-label="t('a11y.home', { name: site.name })"><span class="mark"><img :src="site.avatar" alt="" width="29" height="29" /></span><span>{{ site.name }}</span></a>
-    <nav class="nav mono-label" :aria-label="t('a11y.mainNav')">
-      <a
-        v-for="link in links"
-        :key="link.id"
-        :href="`#${link.id}`"
-        :class="{ 'is-active': active === link.id }"
-        :aria-current="active === link.id ? 'location' : undefined"
-      >{{ l(link.label) }}</a>
-    </nav>
-    <div class="toolbar">
-      <LanguageSwitcher />
-      <span class="toolbar-divider" aria-hidden="true"></span>
-      <ThemeToggle />
-      <span class="toolbar-divider" aria-hidden="true"></span>
-      <a class="toolbar-chip header-github" :href="`https://github.com/${site.github}`" target="_blank" rel="noreferrer" :aria-label="t('nav.github')">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
-        <span class="github-label">{{ t("nav.github") }} <span class="arrow">↗</span></span>
+    <div class="header-inner">
+      <a class="wordmark" href="#top" :aria-label="t('a11y.home', { name: site.name })">
+        <img class="avatar" :src="site.avatar" alt="" width="28" height="28" />
+        <span>{{ site.name }}</span>
       </a>
+      <nav class="nav" :aria-label="t('a11y.mainNav')">
+        <a
+          v-for="link in links"
+          :key="link.id"
+          class="nav-item"
+          :class="{ 'is-active': active === link.id }"
+          :href="`#${link.id}`"
+          :aria-current="active === link.id ? 'location' : undefined"
+        >
+          <span class="nav-icon"><Icon :name="link.icon" /></span>
+          <span class="nav-label">{{ link.label }}</span>
+        </a>
+      </nav>
+      <div class="tools">
+        <LanguageSwitcher />
+        <ThemeToggle />
+        <a class="tool" :href="`https://github.com/${site.github}`" target="_blank" rel="noreferrer" :aria-label="t('nav.github')" :data-tip="t('nav.github')">
+          <Icon name="github" />
+        </a>
+      </div>
     </div>
   </header>
 </template>
 
 <style scoped>
-.site-header {
-  position: sticky;
-  top: 16px;
-  z-index: 10;
+.site-header { margin-bottom: 3rem; }
+.header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(1380px, 92vw);
-  margin: 16px auto 0;
-  padding: 18px 24px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--header-bg);
-  box-shadow: 0 8px 30px var(--shadow);
-  backdrop-filter: blur(18px);
+  gap: 1.25rem;
+  width: min(100%, var(--column));
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter) 0;
 }
-.wordmark { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.mark { display: grid; width: 29px; height: 29px; place-items: center; overflow: hidden; background: var(--accent); border-radius: 50%; }
-.mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.nav { display: flex; gap: clamp(18px, 3vw, 42px); margin-left: 8%; color: var(--muted); letter-spacing: .07em; }
-.nav a { position: relative; transition: color .2s ease; }
-.nav a::after {
-  position: absolute;
-  right: 0;
-  bottom: -6px;
-  left: 0;
-  height: 1px;
-  content: "";
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .3s ease;
-}
-.nav a:hover, .nav a.is-active { color: var(--accent); }
-.nav a.is-active::after { transform: scaleX(1); }
-/* One pill for all header controls; each segment is a .toolbar-chip (styles.css). */
-.toolbar { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
-.toolbar-divider { width: 1px; height: 14px; margin: 0 3px; background: var(--line); }
-.header-github svg { width: 13px; height: 13px; fill: currentColor; }
-/* ↗ isn't in the mono face, so its fallback (and width) differs per language; pin it to one character cell. */
-.arrow { display: inline-block; width: 1ch; text-align: center; }
+.wordmark { display: inline-flex; align-items: center; gap: .625rem; font-size: 1.5rem; font-weight: bold; line-height: 1.2; white-space: nowrap; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; }
 
-@media (max-width: 800px) {
-  .site-header { flex-wrap: wrap; row-gap: 14px; width: 90vw; padding: 14px 16px 12px; }
-  /* The nav drops to its own row instead of disappearing. */
-  .nav { order: 3; width: 100%; margin-left: 0; padding-top: 12px; overflow-x: auto; border-top: 1px solid var(--line); font-size: 11px; justify-content: space-between; scrollbar-width: none; }
-  .nav a { flex: none; }
+/* Desktop: icons only; the label wipes in as an inverse block on hover (clip-path), the active item is underlined. */
+.nav { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
+.nav-item { position: relative; display: inline-flex; align-items: center; }
+.nav-icon {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--ease);
 }
-/* Small phones keep the GitHub mark and drop its label. */
-@media (max-width: 420px) {
-  .github-label { display: none; }
-  .header-github { width: 26px; padding: 0; }
-  .toolbar { gap: 0; }
-  .toolbar-divider { margin: 0 2px; }
-  .lang-switch :deep(.toolbar-chip) { width: 38px; }
+.nav-item.is-active .nav-icon { border-bottom-color: var(--secondary-color); }
+.nav-label {
+  position: relative;
+  padding: .25rem .625rem;
+  font-size: .9375rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--background-color);
+  background: var(--primary-color);
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path var(--ease);
+}
+.nav-item:hover .nav-label, .nav-item:focus-visible .nav-label { clip-path: inset(0 0 0 0); }
+.nav-icon :deep(.icon) { width: 20px; height: 20px; }
+
+.tools { display: flex; align-items: center; gap: .5rem; }
+.tool { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; transition: color var(--ease), background-color var(--ease); }
+.tool:hover { color: var(--background-color); background: var(--primary-color); }
+.tool :deep(.icon) { width: 18px; height: 18px; }
+/* Tooltip in the blog's Icon.svelte style. */
+.tool[data-tip]::after {
+  position: absolute;
+  top: calc(100% + .375rem);
+  left: 50%;
+  padding: .125rem .375rem;
+  font: .75rem/1.5 var(--font-mono);
+  white-space: nowrap;
+  content: attr(data-tip);
+  color: var(--background-color);
+  background: var(--primary-color);
+  border-radius: .125rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, .25rem);
+  transition: opacity var(--ease), transform var(--ease);
+}
+.tool[data-tip]:hover::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* Mobile: sticky, solid page colour, navigation drops to its own scrolling row with visible labels. */
+@media (max-width: 640px) {
+  .site-header { position: sticky; top: 0; z-index: 10; margin-bottom: 1rem; background: var(--background-color); }
+  .header-inner { flex-wrap: wrap; row-gap: .5rem; padding-top: .75rem; padding-bottom: .5rem; }
+  .wordmark { font-size: 1.125rem; }
+  .nav { order: 3; width: 100%; margin-left: 0; gap: .25rem; overflow-x: auto; scrollbar-width: none; justify-content: space-between; }
+  .nav-item { flex: none; gap: .25rem; padding: .125rem .25rem; border-bottom: 2px solid transparent; }
+  .nav-icon { position: static; border-bottom: 0; }
+  .nav-icon :deep(.icon) { width: 16px; height: 16px; }
+  .nav-label { padding: 0; font-size: .875rem; color: inherit; background: none; clip-path: none; }
+  .nav-item.is-active { font-weight: bold; border-bottom-color: var(--secondary-color); }
+  .tool[data-tip]::after { display: none; }
 }
 </style>

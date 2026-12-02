@@ -11,24 +11,19 @@ const stars = useRepoStars(props.section.items.map((paper) => paper.repo).filter
 </script>
 
 <template>
-  <section :id="section.id" v-reveal class="section section-grid papers-section reveal">
-    <div class="section-index mono-label">{{ section.number }} <span>{{ l(section.label) }}</span></div>
-    <div class="papers-content">
-      <SectionHead :section="section" />
-      <div class="paper-list">
-        <PaperCard v-for="paper in section.items" :key="paper.number" :paper="paper" :item-label="l(section.itemLabel)" :stars="stars[paper.repo]" />
-      </div>
+  <section :id="section.id" v-reveal class="section papers-section reveal" data-concept-exclude>
+    <SectionHead :section="section" />
+    <div class="paper-list">
+      <PaperCard v-for="paper in section.items" :key="paper.number" :paper="paper" :item-label="l(section.itemLabel)" :stars="stars[paper.repo]" />
+    </div>
+    <div v-if="section.footnotes?.length" class="footnotes">
       <SectionFootnote v-for="footnote in section.footnotes" :key="footnote.href" :footnote="footnote" />
     </div>
   </section>
 </template>
 
 <style scoped>
-.papers-section { padding-bottom: 100px; }
-.papers-content { min-width: 0; }
-.paper-list { display: grid; gap: 28px; }
-
-@media (max-width: 800px) {
-  .papers-section { padding: 95px 0 110px; }
-}
+/* Cards are separated by space only; each card's three-line table carries the only heavy rules. */
+.paper-list { display: flex; flex-direction: column; gap: 3rem; }
+.footnotes { margin-top: 2rem; }
 </style>

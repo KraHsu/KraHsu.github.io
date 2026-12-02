@@ -1,6 +1,7 @@
 <script setup>
 import { useContent } from "../content";
 import RichText from "./RichText.js";
+import SealMark from "./SealMark.vue";
 
 const { site, l } = useContent();
 const contact = site.contact;
@@ -8,37 +9,47 @@ const year = new Date().getFullYear();
 </script>
 
 <template>
-  <footer class="footer-section" id="contact">
-    <div class="section footer-inner">
-      <div class="footer-top mono-label"><p class="section-kicker">{{ site.contactNumber }} / {{ l(contact.kicker) }}</p><span class="footer-status"><span class="live-dot"></span> {{ l(contact.status) }}</span></div>
-      <div class="footer-main">
+  <footer id="contact" class="footer section">
+    <div class="footer-top" data-concept-exclude>
+      <span class="section-index mono-label">{{ site.contactNumber }} · {{ l(contact.kicker).toLowerCase() }}</span>
+      <span class="footer-status mono-label"><span class="live-dot" aria-hidden="true"></span>{{ l(contact.status) }}</span>
+    </div>
+    <div class="footer-main">
+      <div class="footer-copy" data-concept-exclude>
         <RichText tag="h2" class="display-title" :text="l(contact.title)" />
-        <div class="footer-links">
-          <a :href="`mailto:${contact.email}`">{{ contact.email }} ↗</a>
-          <a v-for="link in contact.links" :key="link.href" :href="link.href" target="_blank" rel="noreferrer">{{ l(link.text) }} ↗</a>
+        <ul class="footer-links">
+          <li><a class="link mail" :href="`mailto:${contact.email}`">{{ contact.email }}</a></li>
+          <li v-for="link in contact.links" :key="link.href"><a class="link ext" :href="link.href" target="_blank" rel="noreferrer">{{ l(link.text) }}</a></li>
+        </ul>
+      </div>
+      <!-- Footer seal: double-outline 枢 that resolves from an anamorphic line in space (src/concept/seal.js).
+           Decorative: the © line already names the author. The SVG is the formed state and the fallback. -->
+      <div v-if="contact.seal" class="seal-block">
+        <span v-if="contact.seal.credit" class="seal-credit mono-label">{{ l(contact.seal.credit) }}</span>
+        <div class="seal concept-anchor" data-concept="seal" aria-hidden="true">
+          <SealMark />
         </div>
       </div>
-      <div class="footer-bottom mono-label"><span>© {{ year }} {{ site.name }}</span><span>{{ l(contact.signature) }}</span></div>
     </div>
+    <p class="footer-bottom mono-label">© {{ year }} {{ site.name }} <span class="sep">|</span> {{ l(contact.signature) }}</p>
   </footer>
 </template>
 
 <style scoped>
-.footer-section { background: var(--footer-bg); }
-.footer-inner { padding: 36px 0 22px; }
-.footer-top { display: flex; justify-content: space-between; }
-.footer-status { color: var(--muted); font-size: 10px; }
-.footer-main { display: flex; align-items: end; justify-content: space-between; gap: 80px; padding: 130px 0 160px; }
-.footer-main .display-title { max-width: 720px; margin-bottom: 0; font-size: clamp(50px, 7vw, 96px); }
-.footer-links { display: flex; min-width: 190px; flex-direction: column; gap: 17px; color: var(--muted); font: 400 14px var(--mono); }
-.footer-links a { transition: color .2s ease; }
-.footer-links a:hover { color: var(--accent); }
-.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; border-top: 1px solid var(--line-strong); color: var(--faint); font-size: 11px; }
+.footer { margin-top: 2rem; }
+.footer-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.live-dot { display: inline-block; width: 6px; height: 6px; margin-right: .5rem; vertical-align: middle; border-radius: 50%; background: var(--accent-color); }
+.footer-main { display: flex; justify-content: space-between; align-items: flex-end; gap: 2.5rem; margin-top: 1rem; }
+.footer-copy { display: flex; flex-direction: column; gap: 1.5rem; }
+.footer-links { display: flex; flex-direction: column; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.seal-block { display: flex; align-items: flex-end; gap: .75rem; flex: none; }
+.seal-credit { white-space: nowrap; }
+.seal { width: 128px; height: 128px; color: var(--primary-color); }
+.footer-bottom { margin-top: 2rem; margin-bottom: 1.25rem; padding-top: .5rem; border-top: 1px solid var(--weak-color); }
+.sep { color: var(--weak-color); }
 
-@media (max-width: 800px) {
-  .footer-main { display: block; padding: 100px 0 105px; }
-  .footer-main .display-title { font-size: clamp(42px, 12vw, 68px); }
-  .footer-links { margin-top: 58px; }
-  .footer-bottom { flex-direction: column; }
+@media (max-width: 640px) {
+  .footer-main { flex-direction: column; align-items: flex-start; }
+  .seal-block { align-self: flex-end; }
 }
 </style>
